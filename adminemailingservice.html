@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Custodia Mail Dashboard</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#edf2f7;
+    padding:30px;
+    color:#0f172a;
+}
+
+.dashboard{
+    max-width:1100px;
+    margin:auto;
+}
+
+.topbar{
+    background:linear-gradient(135deg,#02132f,#0b2f75);
+    color:#fff;
+    padding:24px;
+    border-radius:20px;
+    margin-bottom:25px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.brand-logo{
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    overflow:hidden;
+    background:#fff;
+    padding:4px;
+}
+
+.brand-logo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.brand h1{
+    font-size:28px;
+    font-weight:800;
+}
+
+.brand p{
+    font-size:12px;
+    opacity:.85;
+    margin-top:5px;
+}
+
+.top-icon{
+    font-size:48px;
+    opacity:.15;
+}
+
+.card{
+    background:#fff;
+    border-radius:22px;
+    padding:25px;
+    box-shadow:0 10px 30px rgba(15,23,42,.06);
+    border:1px solid #e2e8f0;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+}
+
+.input-group{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+}
+
+.input-group.full{
+    grid-column:1/-1;
+}
+
+label{
+    font-size:13px;
+    font-weight:700;
+    color:#334155;
+}
+
+.input-wrap{
+    position:relative;
+}
+
+.input-wrap i{
+    position:absolute;
+    left:14px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#64748b;
+    font-size:14px;
+}
+
+input,
+textarea{
+    width:100%;
+    border:1px solid #cbd5e1;
+    border-radius:14px;
+    padding:15px 15px 15px 44px;
+    font-size:14px;
+    outline:none;
+}
+
+textarea{
+    min-height:180px;
+    resize:vertical;
+    padding-top:16px;
+}
+
+.password-toggle{
+    position:absolute;
+    right:14px;
+    top:50%;
+    transform:translateY(-50%);
+    cursor:pointer;
+    color:#64748b;
+}
+
+.send-btn{
+    width:100%;
+    height:56px;
+    border:none;
+    border-radius:16px;
+    margin-top:25px;
+
+    background:linear-gradient(135deg,#02132f,#0b2f75);
+    color:#fff;
+
+    font-size:16px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.status-box{
+    margin-top:18px;
+    padding:16px;
+    border-radius:14px;
+    font-size:14px;
+    display:none;
+}
+
+.success{
+    background:#dcfce7;
+    color:#166534;
+}
+
+.error{
+    background:#fee2e2;
+    color:#991b1b;
+}
+
+@media(max-width:850px){
+
+    body{
+        padding:18px;
+    }
+
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <div class="topbar">
+
+        <div class="brand">
+
+            <div class="brand-logo">
+                <img src="https://i.imgur.com/aDnTo6R.png">
+            </div>
+
+            <div>
+                <h1>Custodia Mail Dashboard</h1>
+
+                <p>
+                    Secure Customer Notification Center
+                </p>
+            </div>
+
+        </div>
+
+        <div class="top-icon">
+            <i class="fa-solid fa-building-columns"></i>
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <div class="form-grid">
+
+            <div class="input-group">
+
+                <label>Email Subject</label>
+
+                <div class="input-wrap">
+                    <i class="fa-solid fa-envelope"></i>
+
+                    <input type="text"
+                    id="subject"
+                    placeholder="Enter email subject">
+                </div>
+
+            </div>
+
+            <div class="input-group">
+
+                <label>Recipient Email</label>
+
+                <div class="input-wrap">
+                    <i class="fa-solid fa-paper-plane"></i>
+
+                    <input type="email"
+                    id="recipient"
+                    placeholder="customer@email.com">
+                </div>
+
+            </div>
+
+            <div class="input-group">
+
+                <label>Customer Name</label>
+
+                <div class="input-wrap">
+                    <i class="fa-solid fa-user"></i>
+
+                    <input type="text"
+                    id="customerName"
+                    placeholder="Customer full name">
+                </div>
+
+            </div>
+
+
+<!-- EMAIL BODY HEADER -->
+<div class="input-group full">
+
+    <label>Email Body Header</label>
+
+    <div class="input-wrap">
+
+        <i class="fa-solid fa-heading"></i>
+
+        <input type="text"
+        id="emailHeader"
+        placeholder="Transfer of Account Ownership">
+
+    </div>
+
+</div>
+
+<!-- WHAT YOU NEED TO DO -->
+<div class="input-group full">
+
+    <label>
+        What You Need To Do Instruction
+    </label>
+
+    <div class="input-wrap">
+
+        <i class="fa-solid fa-list-check"></i>
+
+        <textarea id="instructionText"
+        placeholder="Enter instruction paragraph"></textarea>
+
+    </div>
+
+</div>
+
+<!-- SHOW LOGIN DETAILS -->
+<div class="input-group full">
+
+    <label>
+        Include Login Details Section
+    </label>
+
+    <div style="
+        display:flex;
+        align-items:center;
+        gap:10px;
+        margin-top:6px;
+    ">
+
+        <input type="checkbox"
+        id="showLoginDetails"
+        checked
+        style="
+            width:18px;
+            height:18px;
+        ">
+
+        <span style="font-size:14px;">
+            Show customer login details
+        </span>
+
+    </div>
+
+</div>
+
+<!-- FILE ATTACHMENT -->
+<div class="input-group full">
+
+    <label>
+        Attachment File
+    </label>
+
+    <div class="input-wrap">
+
+        <i class="fa-solid fa-paperclip"></i>
+
+        <input type="file"
+        id="attachment"
+        style="padding-left:44px;">
+
+    </div>
+
+</div>
+
+
+            <div class="input-group">
+
+                <label>Customer Login Email</label>
+
+                <div class="input-wrap">
+                    <i class="fa-solid fa-lock"></i>
+
+                    <input type="email"
+                    id="loginEmail"
+                    placeholder="Login email">
+                </div>
+
+            </div>
+
+            <div class="input-group">
+
+                <label>Customer Password</label>
+
+                <div class="input-wrap">
+
+                    <i class="fa-solid fa-key"></i>
+
+                    <input type="password"
+                    id="password"
+                    placeholder="Password">
+
+                    <span class="password-toggle"
+                    onclick="togglePassword()">
+
+                        <i class="fa-solid fa-eye"></i>
+
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="input-group full">
+
+                <label>Custom Email Body</label>
+
+                <div class="input-wrap">
+
+                    <i class="fa-solid fa-message"></i>
+
+                    <textarea id="messageBody"
+                    placeholder="Type your custom message"></textarea>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <button class="send-btn"
+        onclick="sendEmail()">
+
+            <i class="fa-solid fa-paper-plane"></i>
+            Send Email
+
+        </button>
+
+        <div id="statusBox"
+        class="status-box"></div>
+
+    </div>
+
+</div>
+
+<script>
+
+const SCRIPT_URL =
+"https://script.google.com/macros/s/AKfycbxOK9S7XWMhXx2nd4F4dHES3SxJ7UaHoDoYzV8sxC8K9V2RTqrYjtZjfV3KuELkP8p2/exec";
+
+function togglePassword(){
+
+    const passwordInput =
+    document.getElementById("password");
+
+    const icon =
+    document.querySelector(".password-toggle i");
+
+    if(passwordInput.type === "password"){
+
+        passwordInput.type = "text";
+
+        icon.classList.replace(
+        "fa-eye",
+        "fa-eye-slash"
+        );
+
+    }else{
+
+        passwordInput.type = "password";
+
+        icon.classList.replace(
+        "fa-eye-slash",
+        "fa-eye"
+        );
+
+    }
+
+}
+
+function fileToBase64(file){
+
+    return new Promise((resolve,reject)=>{
+
+        const reader = new FileReader();
+
+        reader.readAsDataURL(file);
+
+        reader.onload = () => {
+
+            resolve(reader.result);
+
+        };
+
+        reader.onerror = error => {
+
+            reject(error);
+
+        };
+
+    });
+
+}
+
+async function sendEmail(){
+
+    const statusBox =
+    document.getElementById("statusBox");
+
+    const subject =
+    document.getElementById("subject").value.trim();
+
+    const recipient =
+    document.getElementById("recipient").value.trim();
+
+    const customerName =
+    document.getElementById("customerName").value.trim();
+
+    const loginEmail =
+    document.getElementById("loginEmail").value.trim();
+
+    const password =
+    document.getElementById("password").value.trim();
+
+    const messageBody =
+    document.getElementById("messageBody").value.trim();
+
+    const emailHeader =
+    document.getElementById("emailHeader").value.trim();
+
+    const instructionText =
+    document.getElementById("instructionText").value.trim();
+
+    const showLoginDetails =
+    document.getElementById("showLoginDetails").checked;
+
+    const attachment =
+    document.getElementById("attachment").files[0];
+
+    if(
+        !subject ||
+        !recipient ||
+        !customerName ||
+        !messageBody ||
+        !emailHeader ||
+        !instructionText
+    ){
+
+        statusBox.style.display = "block";
+
+        statusBox.className =
+        "status-box error";
+
+        statusBox.innerHTML =
+        "Please fill all required fields.";
+
+        return;
+
+    }
+
+    statusBox.style.display = "block";
+
+    statusBox.className =
+    "status-box";
+
+    statusBox.innerHTML =
+    "Sending email...";
+
+    try{
+
+        // IMPORTANT:
+        // USE FORMDATA INSTEAD OF URLSEARCHPARAMS
+
+        const formData = new FormData();
+
+        formData.append(
+        "subject",
+        subject
+        );
+
+        formData.append(
+        "recipient",
+        recipient
+        );
+
+        formData.append(
+        "customerName",
+        customerName
+        );
+
+        formData.append(
+        "loginEmail",
+        loginEmail
+        );
+
+        formData.append(
+        "password",
+        password
+        );
+
+        formData.append(
+        "messageBody",
+        messageBody
+        );
+
+        formData.append(
+        "emailHeader",
+        emailHeader
+        );
+
+        formData.append(
+        "instructionText",
+        instructionText
+        );
+
+        formData.append(
+        "showLoginDetails",
+        showLoginDetails
+        );
+
+        if(attachment){
+
+            const base64File =
+            await fileToBase64(
+                attachment
+            );
+
+            formData.append(
+            "attachmentData",
+            base64File
+            );
+
+            formData.append(
+            "attachmentName",
+            attachment.name
+            );
+
+            formData.append(
+            "attachmentType",
+            attachment.type
+            );
+
+        }
+
+        const response =
+        await fetch(SCRIPT_URL,{
+
+            method:"POST",
+
+            body:formData
+
+        });
+
+        const result =
+        await response.json();
+
+        if(result.success){
+
+            statusBox.className =
+            "status-box success";
+
+            statusBox.innerHTML =
+            "Email sent successfully.";
+
+        }else{
+
+            statusBox.className =
+            "status-box error";
+
+            statusBox.innerHTML =
+            result.message;
+
+        }
+
+    }catch(error){
+
+        console.log(error);
+
+        statusBox.className =
+        "status-box error";
+
+        statusBox.innerHTML =
+        "Network error while sending.";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
